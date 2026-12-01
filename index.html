@@ -317,7 +317,7 @@ async function renderHome(force) {
     $view.innerHTML = `<div class="banner err">読み込めませんでした。電波の良いところで右上の↻を押してください。</div>`; return;
   }
   const logFile = files.filter((f) => /_毎朝の記録\.md$/.test(f.path)).sort((a, b) => b.path.localeCompare(a.path))[0];
-  const topics = files.filter((f) => !/_毎朝の記録\.md$/.test(f.path));
+  const topics = files.filter((f) => !/_(毎朝の記録|ナレッジ索引)\.md$/.test(f.path));
   const byName = Object.fromEntries(topics.map((f) => [f.path.replace(/\.md$/, ''), f]));
   let days = [];
   try { if (logFile) days = parseLog(await loadFile(logFile)); } catch (_) {}
@@ -453,7 +453,7 @@ function renderSettings() {
       <button class="btn sub" id="save2">鍵を入れ替える</button>
       ${has ? '<button class="btn danger" id="del">このiPhoneから鍵を消す</button>' : ''}
     </div>
-    <p class="muted" style="text-align:center">市場の情報 v2</p>`;
+    <p class="muted" style="text-align:center">市場の情報 v3</p>`;
   document.getElementById('push').onclick = () => enablePush(document.getElementById('pmsg'));
   document.getElementById('testn').onclick = async () => {
     const m = document.getElementById('pmsg');

@@ -1,5 +1,5 @@
 // 市場の情報アプリ：通知の受け取りと、画面の部品の保存（電波が弱いときのため）
-const CACHE = 'kmi-shell-v2';
+const CACHE = 'kmi-shell-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
