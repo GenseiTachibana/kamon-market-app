@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>市場の情報</title>
+<meta name="description" content="花紋法律事務所 毎朝の市場の情報">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="市場の情報">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#16213B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+  :root {
+    --bg: #F6F3EC; --surface: #FFFFFF; --ink: #1C2333; --muted: #6B7285; --line: #E4DFD3;
+    --brand: #16213B; --accent: #B9821F; --accent-soft: #F6EAD2; --chip: #EEF1F7; --chip-ink: #33406A;
+    --danger: #B3402F; --shadow: 0 1px 2px rgba(22,33,59,.06), 0 4px 14px rgba(22,33,59,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0F1424; --surface: #19203A; --ink: #E9ECF4; --muted: #9AA3BC; --line: #2A3354;
+      --brand: #0B1020; --accent: #E8B44C; --accent-soft: #3A3220; --chip: #253056; --chip-ink: #C9D2F0;
+      --danger: #F08A7A; --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0F1424; --surface: #19203A; --ink: #E9ECF4; --muted: #9AA3BC; --line: #2A3354;
+    --brand: #0B1020; --accent: #E8B44C; --accent-soft: #3A3220; --chip: #253056; --chip-ink: #C9D2F0;
+    --danger: #F08A7A; --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased;
+  }
+  header {
+    position: sticky; top: 0; z-index: 5; background: var(--brand); color: #fff;
+    padding: calc(env(safe-area-inset-top) + 10px) 16px 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  header h1 { font-size: 19px; margin: 0; font-weight: 700; letter-spacing: .02em; flex: 1; }
+  header h1 small { display: block; font-size: 12px; font-weight: 400; opacity: .7; letter-spacing: 0; }
+  .iconbtn {
+    appearance: none; border: 0; background: rgba(255,255,255,.1); color: #fff; width: 40px; height: 40px;
+    border-radius: 12px; display: grid; place-items: center; cursor: pointer;
+  }
+  .iconbtn svg { width: 20px; height: 20px; }
+  .iconbtn.spin svg { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  main { max-width: 720px; margin: 0 auto; padding: 16px 16px calc(env(safe-area-inset-bottom) + 40px); }
+  .banner { background: var(--accent-soft); border-radius: 12px; padding: 10px 14px; font-size: 14px; margin-bottom: 14px; }
+  .banner.err { background: transparent; border: 1px solid var(--danger); color: var(--danger); }
+  .day { display: flex; align-items: baseline; gap: 10px; margin: 6px 2px 10px; }
+  .day h2 { font-size: 22px; margin: 0; }
+  .day span { color: var(--muted); font-size: 14px; }
+  .card {
+    background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); border: 1px solid var(--line);
+    padding: 16px; margin-bottom: 12px; display: block; color: inherit; text-decoration: none;
+  }
+  .card h3 { font-size: 18px; line-height: 1.45; margin: 6px 0 8px; }
+  .card ul { margin: 0; padding-left: 1.1em; }
+  .card li { margin: 2px 0; font-size: 15.5px; }
+  .card .more { margin-top: 8px; color: var(--accent); font-size: 14px; font-weight: 600; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--chip); color: var(--chip-ink); font-weight: 600; }
+  .chip.follow { background: var(--accent-soft); color: var(--accent); }
+  .empty { text-align: center; padding: 26px 16px; color: var(--muted); }
+  .empty strong { display: block; color: var(--ink); font-size: 18px; margin-bottom: 4px; }
+  .section-title { font-size: 14px; color: var(--muted); font-weight: 700; margin: 28px 2px 8px; letter-spacing: .05em; }
+  .list { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .list .date { font-size: 13px; color: var(--muted); padding: 10px 16px 2px; font-weight: 700; }
+  .list a { display: flex; align-items: center; gap: 10px; padding: 11px 16px; color: inherit; text-decoration: none; border-top: 1px solid var(--line); }
+  .list .date + a { border-top: 0; }
+  .list a span.t { flex: 1; font-size: 15.5px; line-height: 1.5; }
+  .list a::after { content: "›"; color: var(--muted); font-size: 20px; }
+  .btn {
+    appearance: none; border: 0; border-radius: 12px; padding: 12px 16px; font-size: 16px; font-weight: 700;
+    background: var(--brand); color: #fff; cursor: pointer; width: 100%; margin-top: 8px;
+  }
+  @media (prefers-color-scheme: dark) { .btn { background: var(--accent); color: #1A1406; } }
+  .btn.sub { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .btn.danger { background: transparent; color: var(--danger); border: 1px solid var(--danger); }
+  input[type=password], input[type=text] {
+    width: 100%; font-size: 16px; padding: 12px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink);
+  }
+  .steps { padding-left: 1.3em; margin: 6px 0 0; }
+  .steps li { margin: 6px 0; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .back { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); text-decoration: none; font-weight: 700; margin: 2px 0 10px; }
+  article { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 16px; box-shadow: var(--shadow); overflow-wrap: anywhere; }
+  article h1 { font-size: 22px; line-height: 1.45; margin: 0 0 8px; }
+  article h2 { font-size: 17px; margin: 22px 0 6px; padding-left: 10px; border-left: 4px solid var(--accent); }
+  article h3 { font-size: 16px; margin: 16px 0 4px; color: var(--chip-ink); }
+  article ul { padding-left: 1.2em; margin: 6px 0; }
+  article li { margin: 3px 0; }
+  article li.l2 { margin-left: 1.1em; list-style: circle; }
+  article p { margin: 8px 0; }
+  article a { color: var(--accent); }
+  article pre { background: var(--bg); padding: 10px; border-radius: 10px; overflow-x: auto; font-size: 13px; }
+  article code { font-size: .9em; background: var(--bg); padding: 1px 5px; border-radius: 6px; }
+  article .summary { background: var(--accent-soft); border-radius: 12px; padding: 4px 14px; margin: 8px 0; }
+  .loading { text-align: center; color: var(--muted); padding: 40px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>市場の情報<small id="sub">花紋法律事務所</small></h1>
+  <button class="iconbtn" id="reload" aria-label="最新にする">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+  </button>
+  <button class="iconbtn" id="gear" aria-label="設定">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+  </button>
+</header>
+<main id="view"><div class="loading">読み込み中…</div></main>
+
+<script>
+const OWNER = 'GenseiTachibana';
+const REPO = 'kamon-market-info';
+const VAPID = 'BGQ4d7J2sT6T-BkbNrA2gRI98d6NpJxq65zG_hX4WabbchXXiwhJfQVKcIATRBsTGWOpPwpVIxc6vGOw09V5uvs';
+const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
+const $view = document.getElementById('view');
+const WD = '日月火水木金土';
+
+// ---------- 保存（ブラウザの中だけ） ----------
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (_) {} },
+};
+function idb(mode, fn) {
+  return new Promise((resolve) => {
+    try {
+      const open = indexedDB.open('kmi', 1);
+      open.onupgradeneeded = () => open.result.createObjectStore('kv');
+      open.onerror = () => resolve(null);
+      open.onsuccess = () => {
+        const tx = open.result.transaction('kv', mode);
+        const req = fn(tx.objectStore('kv'));
+        tx.oncomplete = () => resolve(req && req.result);
+        tx.onerror = () => resolve(null);
+      };
+    } catch (_) { resolve(null); }
+  });
+}
+const tokenGet = () => store.get('kmi_token');
+async function tokenSet(t) {
+  if (t) { store.set('kmi_token', t); await idb('readwrite', (s) => s.put(t, 'token')); }
+  else { store.del('kmi_token'); await idb('readwrite', (s) => s.delete('token')); }
+}
+
+// ---------- GitHub から読む ----------
+const encPath = (p) => p.split('/').map(encodeURIComponent).join('/');
+async function gh(path, opts = {}, accept = 'application/vnd.github+json') {
+  const res = await fetch(API + path, {
+    ...opts,
+    cache: 'no-store',
+    headers: { Authorization: 'Bearer ' + tokenGet(), Accept: accept, 'X-GitHub-Api-Version': '2022-11-28', ...(opts.headers || {}) },
+  });
+  if (res.status === 401 || res.status === 403) throw new Error('KEY');
+  if (!res.ok && res.status !== 404) throw new Error('HTTP ' + res.status);
+  return res;
+}
+async function loadTree(force) {
+  try {
+    const res = await gh('/git/trees/main');
+    const json = await res.json();
+    const files = (json.tree || []).filter((t) => t.type === 'blob' && /^\d{4}-\d{2}-\d{2}_.+\.md$/.test(t.path))
+      .map((t) => ({ path: t.path, sha: t.sha }));
+    store.set('kmi_tree', JSON.stringify(files));
+    store.set('kmi_tree_at', String(Date.now()));
+    return { files, offline: false };
+  } catch (e) {
+    if (e.message === 'KEY') throw e;
+    const cached = store.get('kmi_tree');
+    if (cached) return { files: JSON.parse(cached), offline: true };
+    throw e;
+  }
+}
+async function loadFile(f) {
+  const key = 'kmi_f_' + f.sha;
+  const hit = store.get(key);
+  if (hit != null) return hit;
+  const res = await gh('/contents/' + encPath(f.path), {}, 'application/vnd.github.raw+json');
+  const text = await res.text();
+  store.set(key, text);
+  return text;
+}
+
+// ---------- 中身を読み解く ----------
+function dateOf(path) { return path.slice(0, 10); }
+function nameOf(path) { return path.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}_/, ''); }
+function jpDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  return `${m}月${d}日（${WD[dt.getDay()]}）`;
+}
+function parseTopic(text) {
+  const lines = text.split('\n');
+  const title = (lines.find((l) => /^# /.test(l)) || '').replace(/^# /, '').trim();
+  const theme = (lines.find((l) => /^テーマ[：:]/.test(l)) || '').replace(/^テーマ[：:]\s*/, '').trim();
+  const s = lines.findIndex((l) => /^## 3行要約/.test(l));
+  const summary = [];
+  if (s >= 0) for (let i = s + 1; i < lines.length && !/^## /.test(lines[i]); i++) {
+    if (/^\s*- /.test(lines[i])) summary.push(lines[i].replace(/^\s*- /, ''));
+  }
+  return { title, theme, summary };
+}
+function parseLog(text) {
+  // 「- 2026-12-02：新規 [[a]]／[[b]]、続報 [[c]]」→ { date, none, items: [{name, kind}] }
+  const out = [];
+  for (const l of text.split('\n')) {
+    const m = l.match(/^- (\d{4}-\d{2}-\d{2})[：:](.*)$/);
+    if (!m) continue;
+    const parts = m[2].split('続報');
+    const items = [];
+    parts.forEach((p, i) => {
+      for (const x of p.matchAll(/\[\[([^\]]+)\]\]/g)) items.push({ name: x[1], kind: i === 0 ? '新規' : '続報' });
+    });
+    const day = out.find((d) => d.date === m[1]);
+    if (day) { day.items.push(...items.filter((it) => !day.items.some((o) => o.name === it.name))); day.none = day.none && !items.length; }
+    else out.push({ date: m[1], none: m[2].includes('特筆なし') && !items.length, items });
+  }
+  return out.sort((a, b) => b.date.localeCompare(a.date));
+}
+
+// ---------- 文章の表示（安全のため、HTMLはすべて文字として扱う） ----------
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+function inline(s) {
+  let t = esc(s);
+  t = t.replace(/`([^`]+)`/g, '<code>$1</code>');
+  t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  t = t.replace(/\[\[([^\]]+)\]\]/g, (_, n) => `<a href="#/f/${encodeURIComponent(n + '.md')}">${n.replace(/^\d{4}-\d{2}-\d{2}_/, '')}</a>`);
+  t = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  return t;
+}
+function renderMd(text) {
+  const lines = text.split('\n');
+  let html = '', inList = false, inCode = false, inSummary = false, para = [];
+  const flushPara = () => { if (para.length) { html += '<p>' + para.map(inline).join('<br>') + '</p>'; para = []; } };
+  const closeList = () => { if (inList) { html += '</ul>'; inList = false; } };
+  const closeSummary = () => { if (inSummary) { html += '</div>'; inSummary = false; } };
+  for (const raw of lines) {
+    if (/^```/.test(raw)) { flushPara(); closeList(); html += inCode ? '</pre>' : '<pre>'; inCode = !inCode; continue; }
+    if (inCode) { html += esc(raw) + '\n'; continue; }
+    const h = raw.match(/^(#{1,4}) (.*)$/);
+    if (h) {
+      flushPara(); closeList(); closeSummary();
+      const lv = Math.min(h[1].length, 3);
+      html += `<h${lv}>${inline(h[2])}</h${lv}>`;
+      if (/^3行要約/.test(h[2])) { html += '<div class="summary">'; inSummary = true; }
+      continue;
+    }
+    const li = raw.match(/^(\s*)- (.*)$/);
+    if (li) { flushPara(); if (!inList) { html += '<ul>'; inList = true; } html += `<li${li[1].length >= 2 ? ' class="l2"' : ''}>${inline(li[2])}</li>`; continue; }
+    if (!raw.trim()) { flushPara(); closeList(); continue; }
+    closeList(); para.push(raw.trim());
+  }
+  flushPara(); closeList(); closeSummary();
+  if (inCode) html += '</pre>';
+  return html;
+}
+
+// ---------- 画面 ----------
+const isStandalone = () => window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+let tree = null, offline = false, lastLoad = 0;
+
+function setupHtml(msg) {
+  const installStep = isStandalone() ? '' : `
+    <li>画面下の共有ボタン（□に↑）→「<b>ホーム画面に追加</b>」を押し、<b>ホーム画面のアイコンから開き直して</b>ください（以下はそこで行います）。</li>`;
+  return `
+    ${msg ? `<div class="banner err">${msg}</div>` : ''}
+    <div class="card">
+      <h3>はじめに（1回だけ）</h3>
+      <ol class="steps">${installStep}
+        <li>GitHubで作った「読み書き用の鍵」を下に貼り付けて「保存」を押してください。</li>
+        <li>保存のあと、設定（右上の歯車）で「通知を受け取る」を押してください。</li>
+      </ol>
+      <div style="margin-top:12px"><input type="password" id="tok" placeholder="github_pat_ で始まる鍵" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <button class="btn" id="saveTok">保存</button>
+      <p class="muted">鍵はこのiPhoneの中にだけ保存され、ほかには送られません（GitHubに読みに行くときだけ使います）。</p>
+    </div>`;
+}
+function bindSetup() {
+  const b = document.getElementById('saveTok');
+  if (b) b.onclick = async () => {
+    const v = document.getElementById('tok').value.trim();
+    if (!v) return;
+    await tokenSet(v);
+    tree = null;
+    route();
+  };
+}
+
+async function ensureTree(force) {
+  if (!tree || force || Date.now() - lastLoad > 5 * 60 * 1000) {
+    const r = await loadTree(force);
+    tree = r.files; offline = r.offline; lastLoad = Date.now();
+  }
+  return tree;
+}
+
+async function renderHome(force) {
+  if (!tokenGet()) { $view.innerHTML = setupHtml(); bindSetup(); return; }
+  if (!tree) $view.innerHTML = '<div class="loading">読み込み中…</div>';
+  let files;
+  try { files = await ensureTree(force); }
+  catch (e) {
+    if (e.message === 'KEY') { $view.innerHTML = setupHtml('鍵が正しくないか、期限が切れています。新しい鍵を貼り付けてください。'); bindSetup(); return; }
+    $view.innerHTML = `<div class="banner err">読み込めませんでした。電波の良いところで右上の↻を押してください。</div>`; return;
+  }
+  const logFile = files.filter((f) => /_毎朝の記録\.md$/.test(f.path)).sort((a, b) => b.path.localeCompare(a.path))[0];
+  const topics = files.filter((f) => !/_毎朝の記録\.md$/.test(f.path));
+  const byName = Object.fromEntries(topics.map((f) => [f.path.replace(/\.md$/, ''), f]));
+  let days = [];
+  try { if (logFile) days = parseLog(await loadFile(logFile)); } catch (_) {}
+  // 記録に無い日付のファイルも拾う
+  const known = new Set(days.flatMap((d) => d.items.map((i) => i.name)));
+  for (const f of topics) {
+    const n = f.path.replace(/\.md$/, '');
+    if (known.has(n)) continue;
+    let d = days.find((x) => x.date === dateOf(f.path));
+    if (!d) { d = { date: dateOf(f.path), none: false, items: [] }; days.push(d); }
+    d.items.push({ name: n, kind: '新規' });
+  }
+  days.sort((a, b) => b.date.localeCompare(a.date));
+
+  document.getElementById('sub').textContent = days[0] ? `最新：${jpDate(days[0].date)}` : '花紋法律事務所';
+  let html = offline ? '<div class="banner">電波がないため、前回読み込んだ内容を表示しています。</div>' : '';
+  if (!days.length) { $view.innerHTML = html + '<div class="card empty"><strong>まだ情報がありません</strong>明日の朝に届きます。</div>'; return; }
+
+  const latest = days[0];
+  html += `<div class="day"><h2>${jpDate(latest.date)}</h2><span>${latest.none ? '' : latest.items.length + '件'}</span></div>`;
+  if (latest.none || !latest.items.length) {
+    html += '<div class="card empty"><strong>今日は特筆なし</strong>読む価値のある新しい情報はありませんでした。</div>';
+  } else {
+    html += '<div id="latest"></div>';
+  }
+  const older = days.slice(1).filter((d) => d.items.length || d.none).slice(0, 60);
+  if (older.length) {
+    html += '<div class="section-title">これまで</div><div class="list">';
+    for (const d of older) {
+      html += `<div class="date">${jpDate(d.date)}</div>`;
+      if (!d.items.length) html += `<a href="#/"><span class="t muted">今日は特筆なし</span></a>`;
+      for (const it of d.items) {
+        html += `<a href="#/f/${encodeURIComponent(it.name + '.md')}"><span class="t">${esc(nameOf(it.name + '.md'))}</span>${it.kind === '続報' ? '<span class="chip follow">続報</span>' : ''}</a>`;
+      }
+    }
+    html += '</div>';
+  }
+  $view.innerHTML = html;
+
+  const box = document.getElementById('latest');
+  if (box) {
+    box.innerHTML = latest.items.map((it, i) => `<a class="card" id="c${i}" href="#/f/${encodeURIComponent(it.name + '.md')}"><div class="chips">${it.kind === '続報' ? '<span class="chip follow">続報</span>' : ''}</div><h3>${esc(nameOf(it.name + '.md'))}</h3><div class="muted">読み込み中…</div></a>`).join('');
+    latest.items.forEach(async (it, i) => {
+      const f = byName[it.name];
+      const el = document.getElementById('c' + i);
+      if (!f || !el) { if (el) el.querySelector('.muted').textContent = 'ファイルが見つかりません'; return; }
+      try {
+        const t = parseTopic(await loadFile(f));
+        el.innerHTML = `<div class="chips">${it.kind === '続報' ? '<span class="chip follow">続報</span>' : ''}${t.theme ? `<span class="chip">${esc(t.theme)}</span>` : ''}</div>
+          <h3>${esc(t.title || nameOf(f.path))}</h3>
+          <ul>${t.summary.map((s) => `<li>${inline(s)}</li>`).join('')}</ul>
+          <div class="more">全文を読む ›</div>`;
+      } catch (_) { el.querySelector('.muted').textContent = '読み込めませんでした'; }
+    });
+  }
+}
+
+async function renderFile(name) {
+  if (!tokenGet()) { location.hash = '#/'; return; }
+  $view.innerHTML = '<div class="loading">読み込み中…</div>';
+  try {
+    const files = await ensureTree();
+    const f = files.find((x) => x.path === name);
+    if (!f) { $view.innerHTML = '<a class="back" href="#/">‹ 一覧へ</a><div class="card empty"><strong>見つかりません</strong></div>'; return; }
+    const text = await loadFile(f);
+    $view.innerHTML = `<a class="back" href="#/">‹ 一覧へ</a><article>${renderMd(text)}</article>`;
+    window.scrollTo(0, 0);
+  } catch (e) {
+    $view.innerHTML = '<a class="back" href="#/">‹ 一覧へ</a><div class="banner err">読み込めませんでした。</div>';
+  }
+}
+
+// ---------- 通知 ----------
+function b64ToU8(b64) {
+  const s = (b64 + '='.repeat((4 - b64.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/');
+  const raw = atob(s); const out = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+  return out;
+}
+const toB64 = (str) => btoa(unescape(encodeURIComponent(str)));
+const fromB64 = (b64) => decodeURIComponent(escape(atob(b64.replace(/\n/g, ''))));
+
+async function saveSubscription(sub) {
+  const path = '/contents/.push/subscriptions.json';
+  const res = await gh(path);
+  let list = [], sha;
+  if (res.status !== 404) { const j = await res.json(); sha = j.sha; try { list = JSON.parse(fromB64(j.content)); } catch (_) { list = []; } }
+  const data = sub.toJSON();
+  list = list.filter((s) => s.endpoint !== data.endpoint);
+  list.push({ ...data, label: 'iPhone', added: new Date().toISOString() });
+  const put = await gh(path, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+    message: 'iPhoneの通知を登録', content: toB64(JSON.stringify(list, null, 2) + '\n'), ...(sha ? { sha } : {}),
+  }) });
+  if (!put.ok) throw new Error('SAVE ' + put.status);
+}
+
+async function enablePush(msgEl) {
+  const say = (t, err) => { msgEl.textContent = t; msgEl.className = 'banner' + (err ? ' err' : ''); msgEl.hidden = false; };
+  if (!isStandalone()) return say('ホーム画面に追加したアイコンから開いてから、押してください。', true);
+  if (!('serviceWorker' in navigator) || !('PushManager' in window)) return say('このiPhoneでは通知が使えません。iOSを16.4以降にしてください。', true);
+  try {
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') return say('通知が許可されていません。iPhoneの「設定」→「通知」→「市場の情報」で許可してください。', true);
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(VAPID) });
+    say('登録しています…');
+    await saveSubscription(sub);
+    store.set('kmi_push', '1');
+    say('通知の登録ができました。明日の朝から届きます。');
+  } catch (e) {
+    say(e.message === 'KEY' ? '鍵に「書き込み」の許可が無いか、期限切れです。' : '登録できませんでした（' + e.message + '）。もう一度お試しください。', true);
+  }
+}
+
+function renderSettings() {
+  const has = !!tokenGet();
+  const perm = ('Notification' in window) ? Notification.permission : 'unsupported';
+  const permText = { granted: '許可済み', denied: '拒否（iPhoneの設定で許可してください）', default: 'まだ', unsupported: '使えません（ホーム画面のアイコンから開いてください）' }[perm];
+  $view.innerHTML = `
+    <a class="back" href="#/">‹ 一覧へ</a>
+    <div class="card">
+      <h3>通知</h3>
+      <p class="muted">状態：${permText}${store.get('kmi_push') ? '／登録済み' : ''}</p>
+      <div id="pmsg" class="banner" hidden></div>
+      <button class="btn" id="push" ${has ? '' : 'disabled'}>通知を受け取る</button>
+      <button class="btn sub" id="testn">この場で試しに通知を出す</button>
+    </div>
+    <div class="card">
+      <h3>鍵</h3>
+      <p class="muted">${has ? '保存済みです。期限が切れたら、新しい鍵に入れ替えてください。' : 'まだ保存されていません。'}</p>
+      <input type="password" id="tok2" placeholder="新しい鍵を貼り付け" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button class="btn sub" id="save2">鍵を入れ替える</button>
+      ${has ? '<button class="btn danger" id="del">このiPhoneから鍵を消す</button>' : ''}
+    </div>
+    <p class="muted" style="text-align:center">市場の情報 v1</p>`;
+  document.getElementById('push').onclick = () => enablePush(document.getElementById('pmsg'));
+  document.getElementById('testn').onclick = async () => {
+    const m = document.getElementById('pmsg');
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      await reg.showNotification('今朝の市場の情報', { body: '（試し）通知はこのように届きます', icon: 'icon-192.png', tag: 'kmi-test' });
+      m.textContent = '通知を出しました。画面の上に出ていれば成功です。'; m.className = 'banner'; m.hidden = false;
+    } catch (_) { m.textContent = '先に「通知を受け取る」を押して、通知を許可してください。'; m.className = 'banner err'; m.hidden = false; }
+  };
+  document.getElementById('save2').onclick = async () => {
+    const v = document.getElementById('tok2').value.trim(); if (!v) return;
+    await tokenSet(v); tree = null; location.hash = '#/';
+  };
+  const d = document.getElementById('del');
+  if (d) d.onclick = async () => { if (confirm('このiPhoneから鍵を消しますか？（GitHubの鍵そのものは消えません）')) { await tokenSet(null); tree = null; location.hash = '#/'; } };
+}
+
+// ---------- 画面の切り替え ----------
+function route(force) {
+  const h = location.hash || '#/';
+  if (h.startsWith('#/f/')) return renderFile(decodeURIComponent(h.slice(4)));
+  if (h === '#/settings') return renderSettings();
+  return renderHome(force);
+}
+window.addEventListener('hashchange', () => route());
+document.getElementById('gear').onclick = () => { location.hash = location.hash === '#/settings' ? '#/' : '#/settings'; };
+document.getElementById('reload').onclick = async (e) => {
+  const b = e.currentTarget; b.classList.add('spin');
+  try { if (tokenGet()) await ensureTree(true); } catch (_) {}
+  b.classList.remove('spin'); route();
+};
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') {
+    try { navigator.clearAppBadge && navigator.clearAppBadge(); } catch (_) {}
+    if (Date.now() - lastLoad > 5 * 60 * 1000 && !location.hash.startsWith('#/f/')) route(true);
+  }
+});
+try { navigator.clearAppBadge && navigator.clearAppBadge(); } catch (_) {}
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+idb('readonly', (s) => s.get('token')).then((t) => { if (!t && tokenGet()) tokenSet(tokenGet()); });
+route();
+</script>
+</body>
+</html>

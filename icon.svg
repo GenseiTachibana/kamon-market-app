@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16213B"/>
+      <stop offset="1" stop-color="#2B3A63"/>
+    </linearGradient>
+    <clipPath id="above"><rect x="0" y="0" width="1024" height="640"/></clipPath>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <g stroke="#E8B44C" stroke-width="30" stroke-linecap="round" opacity="0.9">
+    <line x1="512" y1="210" x2="512" y2="300"/>
+    <line x1="290" y1="300" x2="345" y2="365"/>
+    <line x1="734" y1="300" x2="679" y2="365"/>
+    <line x1="190" y1="480" x2="270" y2="500"/>
+    <line x1="834" y1="480" x2="754" y2="500"/>
+  </g>
+  <circle cx="512" cy="640" r="200" fill="#E8B44C" clip-path="url(#above)"/>
+  <rect x="150" y="640" width="724" height="26" rx="13" fill="#F4EFE4"/>
+  <rect x="270" y="730" width="484" height="22" rx="11" fill="#F4EFE4" opacity="0.55"/>
+  <rect x="350" y="800" width="324" height="22" rx="11" fill="#F4EFE4" opacity="0.3"/>
+</svg>
